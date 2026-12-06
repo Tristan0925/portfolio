@@ -93,29 +93,60 @@ function Home() {
 }
 
 function Projects() {
-  const projects = [
-    { number: '01', title: 'Interactive RPG', type: 'Aug—Dec 2025 · C++ · SFML', description: 'Built a custom 2D game engine with a game loop, ray-casting, modular physics, collision detection, camera tracking, and state-driven movement.', image: 'image-one' },
-    { number: '02', title: 'Twitter-Style Social Platform', type: 'Jan—Apr 2025 · Java · Spring Boot · Docker · AWS', description: 'Developed and deployed a full-stack social platform with posting, engagement, user relationships, and profile management.', image: 'image-two' },
-    { number: '03', title: 'Client-Server Chat Application', type: 'Apr 2025 · Python · Networking', description: 'Collaborated on a multi-client chat application with persistent message history indexing and regex-based search.', image: 'image-three' },
-    { number: '04', title: '501 Robotics Project', type: 'Sep 2021—May 2022 · Python · CAD · Robotics', description: 'Designed and built a competition robot that achieved 90% accuracy in object pickup and target striking.', image: 'image-four' },
-  ];
+  const [projects, setProjects] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
+
+  async function loadProjects(signal) {
+    setLoading(true);
+    setError('');
+    try {
+      const response = await fetch('/api/projects', { signal });
+      if (!response.ok) throw new Error('Projects could not be loaded.');
+      const data = await response.json();
+      setProjects(data.projects);
+    } catch (requestError) {
+      if (requestError.name !== 'AbortError') {
+        setError('Projects are temporarily unavailable. Please try again.');
+      }
+    } finally {
+      if (!signal.aborted) setLoading(false);
+    }
+  }
+
+  useEffect(() => {
+    const controller = new AbortController();
+    loadProjects(controller.signal);
+    return () => controller.abort();
+  }, []);
 
   return (
     <main>
       <section className="page-hero shell"><p className="eyebrow">Selected projects / 2021—2025</p><h1>A few things<br /><em>I've built.</em></h1><p className="page-lede">A selection of software, game development, and robotics projects from my computer science experience.</p></section>
       <section className="project-list shell">
-        <article className="project-card project-card-featured reveal" key={projects[0].number}>
-          <div className={`project-image ${projects[0].image}`}><span>{projects[0].number}</span></div>
-          <div className="project-meta"><p className="project-type">{projects[0].type}</p><h2>{projects[0].title}</h2><p>{projects[0].description}</p></div>
-        </article>
-        <div className="project-pair">
-          {projects.slice(1).map((project) => (
-            <article className="project-card reveal" key={project.number}>
-              <div className={`project-image ${project.image}`}><span>{project.number}</span></div>
-              <div className="project-meta"><p className="project-type">{project.type}</p><h2>{project.title}</h2><p>{project.description}</p></div>
+        <p className="api-feedback" role="status" aria-live="polite">
+          {loading ? 'Loading projects…' : error}
+        </p>
+        {error && <button className="button button-dark" type="button" onClick={() => {
+          const controller = new AbortController();
+          loadProjects(controller.signal);
+        }}>Try again</button>}
+        {!loading && !error && projects.length > 0 && (
+          <>
+            <article className="project-card project-card-featured reveal" key={projects[0].number}>
+              <div className={`project-image ${projects[0].image}`}><span>{projects[0].number}</span></div>
+              <div className="project-meta"><p className="project-type">{projects[0].type}</p><h2>{projects[0].title}</h2><p>{projects[0].description}</p></div>
             </article>
-          ))}
-        </div>
+            <div className="project-pair">
+              {projects.slice(1).map((project) => (
+                <article className="project-card reveal" key={project.number}>
+                  <div className={`project-image ${project.image}`}><span>{project.number}</span></div>
+                  <div className="project-meta"><p className="project-type">{project.type}</p><h2>{project.title}</h2><p>{project.description}</p></div>
+                </article>
+              ))}
+            </div>
+          </>
+        )}
         <div className="add-project"><span>+</span><p>Interested in building something together?</p><Link className="arrow-link" to="/contact">Get in touch <span aria-hidden="true">→</span></Link></div>
       </section>
     </main>
@@ -165,8 +196,9 @@ function TimelineItem({ date, title, org, text }) {
 function Contact() {
   const [status, setStatus] = useState('');
   const [statusType, setStatusType] = useState('');
+  const [submitting, setSubmitting] = useState(false);
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault();
     const form = event.currentTarget;
     if (!form.checkValidity()) {
@@ -178,16 +210,39 @@ function Contact() {
     const data = new FormData(form);
     const name = String(data.get('name')).trim();
     const firstName = name.split(/\s+/)[0];
-    setStatus(`Thanks, ${firstName}! Your message is ready for Tristan to review.`);
-    setStatusType('success');
-    form.reset();
+    setSubmitting(true);
+    setStatus('');
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name,
+          email: data.get('email'),
+          interest: data.get('interest'),
+          contactMethod: data.get('contact-method'),
+          message: data.get('message'),
+          consent: data.get('consent') === 'on',
+        }),
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || 'Your message could not be saved.');
+      setStatus(`Thanks, ${firstName}! Your message was saved.`);
+      setStatusType('success');
+      form.reset();
+    } catch (requestError) {
+      setStatus(requestError.message || 'Your message could not be sent. Please try again.');
+      setStatusType('error');
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   return (
     <main>
       <section className="page-hero shell"><p className="eyebrow">Contact</p><h1>Let's make<br /><em>something clear.</em></h1><p className="page-lede">Share a little about your project, collaboration, or question.</p></section>
       <section className="contact-section shell">
-        <div className="contact-details"><p className="section-kicker">Start a conversation</p><h2>Tell me what you're building.</h2><p>Fields marked with an asterisk are required. This prototype validates and displays your message locally; it does not send data to a server.</p></div>
+        <div className="contact-details"><p className="section-kicker">Start a conversation</p><h2>Tell me what you're building.</h2><p>Fields marked with an asterisk are required. Submitting this form saves your inquiry securely for Tristan to review.</p></div>
         <form className="contact-form" onSubmit={handleSubmit}>
           <div className="form-grid">
             <div className="form-field"><label htmlFor="name">Name <span aria-hidden="true">*</span></label><input id="name" name="name" type="text" autoComplete="name" required /></div>
@@ -199,7 +254,7 @@ function Contact() {
           </div>
           <div className="form-field"><label htmlFor="message">Message</label><textarea id="message" name="message" rows="6" placeholder="A little context goes a long way." /></div>
           <div className="consent-row"><label><input type="checkbox" name="consent" required /> I agree that Tristan may respond to this inquiry. <span aria-hidden="true">*</span></label></div>
-          <button className="button button-dark" type="submit">Send inquiry <span aria-hidden="true">↗</span></button>
+          <button className="button button-dark" type="submit" disabled={submitting}>{submitting ? 'Sending…' : 'Send inquiry'} <span aria-hidden="true">↗</span></button>
           <p className={`form-status form-status-${statusType}`} role="status" aria-live="polite">{status}</p>
         </form>
       </section>
