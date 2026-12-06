@@ -26,6 +26,7 @@ function Header() {
           <NavLink to="/" end>About</NavLink>
           <NavLink to="/projects">Projects</NavLink>
           <NavLink to="/experience">Experience</NavLink>
+          <a href="/Tristan_Laquindanum_Resume.pdf" target="_blank" rel="noreferrer">Resume <span aria-hidden="true">↗</span></a>
           <NavLink className="nav-contact" to="/contact">Let's talk <span aria-hidden="true">↗</span></NavLink>
           <button className="theme-toggle" type="button" aria-label="Toggle dark mode" aria-pressed={darkMode} onClick={toggleTheme}>
             {darkMode ? 'Light mode' : 'Dark mode'}
@@ -45,17 +46,17 @@ function Home() {
     <main>
       <section className="hero shell">
         <div className="hero-copy reveal">
-          <p className="eyebrow">Designer · Developer · Lifelong learner</p>
-          <h1>I make digital things feel <em>clearer.</em></h1>
-          <p className="hero-intro">I'm Tristan, a front-end developer who turns complex ideas into useful, human-centered experiences.</p>
+          <p className="eyebrow">Computer Science · Software Engineering</p>
+          <h1>I build useful things with <em>technology.</em></h1>
+          <p className="hero-intro">I'm Tristan, a computer science student at the University of Memphis who enjoys building software, solving practical problems, and collaborating across teams.</p>
           <div className="hero-actions">
             <Link className="button button-dark" to="/projects">Explore my work <span aria-hidden="true">↗</span></Link>
-            <Link className="text-link" to="/contact">Contact Tristan Laquindanum</Link>
+            <a className="text-link" href="/Tristan_Laquindanum_Resume.pdf" target="_blank" rel="noreferrer">View resume <span aria-hidden="true">↗</span></a>
           </div>
         </div>
         <div className="hero-art reveal" aria-label="Abstract portrait placeholder" role="img">
           <div className="sun"></div><div className="portrait-shape"></div>
-          <div className="art-label">Currently<br /><strong>building<br />with care</strong></div>
+          <div className="art-label">Currently<br /><strong>learning<br />by building</strong></div>
           <span className="art-mark">✳</span>
         </div>
       </section>
@@ -64,19 +65,19 @@ function Home() {
         <div className="shell split-section">
           <p className="section-kicker">01 / A little about me</p>
           <div className="large-copy reveal">
-            <h2>Good work lives where curiosity meets intention.</h2>
-            <p>I enjoy the space between a rough idea and a finished experience: asking better questions, shaping the details, and making sure the result works for the people using it.</p>
-            <Link className="arrow-link" to="/experience">More about my journey <span aria-hidden="true">→</span></Link>
+            <h2>Software is strongest when engineering meets collaboration.</h2>
+            <p>From game systems and cloud-deployed web applications to telemetry tools and process automation, I like taking on technical challenges and working with people to turn requirements into practical results.</p>
+            <Link className="arrow-link" to="/experience">Explore my experience <span aria-hidden="true">→</span></Link>
           </div>
         </div>
       </section>
 
       <section className="skills-section shell">
-        <div className="section-heading"><p className="section-kicker">02 / What I bring</p><p className="muted">A practical toolkit, always evolving.</p></div>
+        <div className="section-heading"><p className="section-kicker">02 / Technical skills</p><p className="muted">Tools and technologies from my resume.</p></div>
         <div className="skill-grid">
-          <article className="skill-card reveal"><span className="skill-number">01</span><h3>Front-end craft</h3><p>Semantic HTML, thoughtful CSS, JavaScript, and responsive interfaces that hold up across devices.</p></article>
-          <article className="skill-card reveal"><span className="skill-number">02</span><h3>Product thinking</h3><p>Turning fuzzy requirements into focused flows, clear content, and decisions people can understand.</p></article>
-          <article className="skill-card reveal"><span className="skill-number">03</span><h3>Visual systems</h3><p>Building flexible design languages with typography, color, motion, and reusable components.</p></article>
+          <article className="skill-card reveal"><span className="skill-number">01</span><h3>Languages</h3><p>Java, Python, C/C++, SQL (PostgreSQL), HTML, CSS, JavaScript, Ruby, and Bash/Linux.</p></article>
+          <article className="skill-card reveal"><span className="skill-number">02</span><h3>Frameworks &amp; libraries</h3><p>Spring Boot, React, Node.js, Flask, FastAPI, SFML, and JUnit.</p></article>
+          <article className="skill-card reveal"><span className="skill-number">03</span><h3>Tools &amp; cloud</h3><p>Git, Docker, AWS, Google Cloud Platform, Linux, Travis CI, VS Code, and Visual Studio.</p></article>
         </div>
       </section>
 
@@ -93,28 +94,29 @@ function Home() {
 
 function Projects() {
   const projects = [
-    { number: '01', title: 'Field Notes', type: 'Web app · Product design', description: 'A calmer way for distributed teams to capture, organize, and share what they learn.', image: 'image-one', featured: true },
-    { number: '02', title: 'Common Ground', type: 'Brand · Editorial', description: 'A visual identity for a neighborhood food cooperative.', image: 'image-two' },
-    { number: '03', title: 'Small Signals', type: 'Data · Interaction', description: 'Making local climate data easier to see and act on.', image: 'image-three' },
+    { number: '01', title: 'Interactive RPG', type: 'Aug—Dec 2025 · C++ · SFML', description: 'Built a custom 2D game engine with a game loop, ray-casting, modular physics, collision detection, camera tracking, and state-driven movement.', image: 'image-one' },
+    { number: '02', title: 'Twitter-Style Social Platform', type: 'Jan—Apr 2025 · Java · Spring Boot · Docker · AWS', description: 'Developed and deployed a full-stack social platform with posting, engagement, user relationships, and profile management.', image: 'image-two' },
+    { number: '03', title: 'Client-Server Chat Application', type: 'Apr 2025 · Python · Networking', description: 'Collaborated on a multi-client chat application with persistent message history indexing and regex-based search.', image: 'image-three' },
+    { number: '04', title: '501 Robotics Project', type: 'Sep 2021—May 2022 · Python · CAD · Robotics', description: 'Designed and built a competition robot that achieved 90% accuracy in object pickup and target striking.', image: 'image-four' },
   ];
 
   return (
     <main>
-      <section className="page-hero shell"><p className="eyebrow">Selected work / 2022—2026</p><h1>A few things<br /><em>I've made.</em></h1><p className="page-lede">A small collection of projects where design, technology, and a little stubbornness came together.</p></section>
+      <section className="page-hero shell"><p className="eyebrow">Selected projects / 2021—2025</p><h1>A few things<br /><em>I've built.</em></h1><p className="page-lede">A selection of software, game development, and robotics projects from my computer science experience.</p></section>
       <section className="project-list shell">
         <article className="project-card project-card-featured reveal" key={projects[0].number}>
           <div className={`project-image ${projects[0].image}`}><span>{projects[0].number}</span></div>
-          <div className="project-meta"><p className="project-type">{projects[0].type}</p><h2>{projects[0].title}</h2><p>{projects[0].description}</p><span className="arrow-link">View project <span aria-hidden="true">↗</span></span></div>
+          <div className="project-meta"><p className="project-type">{projects[0].type}</p><h2>{projects[0].title}</h2><p>{projects[0].description}</p></div>
         </article>
         <div className="project-pair">
           {projects.slice(1).map((project) => (
             <article className="project-card reveal" key={project.number}>
               <div className={`project-image ${project.image}`}><span>{project.number}</span></div>
-              <div className="project-meta"><p className="project-type">{project.type}</p><h2>{project.title}</h2><p>{project.description}</p><span className="arrow-link">View project <span aria-hidden="true">↗</span></span></div>
+              <div className="project-meta"><p className="project-type">{project.type}</p><h2>{project.title}</h2><p>{project.description}</p></div>
             </article>
           ))}
         </div>
-        <div className="add-project"><span>04</span><p>Your next project could live here.</p><Link className="arrow-link" to="/contact">Let's work together <span aria-hidden="true">→</span></Link></div>
+        <div className="add-project"><span>+</span><p>Interested in building something together?</p><Link className="arrow-link" to="/contact">Get in touch <span aria-hidden="true">→</span></Link></div>
       </section>
     </main>
   );
@@ -122,11 +124,10 @@ function Projects() {
 
 function Experience() {
   const skills = [
-    ['Semantic HTML', 'Development', 'Advanced'],
-    ['Responsive CSS', 'Development', 'Advanced'],
-    ['JavaScript', 'Development', 'Intermediate'],
-    ['Accessibility', 'Design + development', 'Intermediate'],
-    ['Prototyping', 'Design', 'Advanced'],
+    ['Developer tools & cloud', 'Git, Docker, AWS, Google Cloud Platform, Linux, Travis CI, VS Code, Visual Studio'],
+    ['Languages', 'Java, Python, C/C++, SQL (PostgreSQL), HTML, CSS, JavaScript, Ruby, Bash/Linux Shell'],
+    ['Frameworks & libraries', 'Spring Boot, React, Node.js, Flask, FastAPI, SFML, JUnit'],
+    ['Microsoft Office', 'Word, PowerPoint, Excel, SharePoint'],
   ];
 
   return (
@@ -135,23 +136,22 @@ function Experience() {
       <section className="timeline-section shell">
         <div className="timeline-column">
           <p className="section-kicker">01 / Experience</p>
-          <TimelineItem date="2024—Now" title="Product Designer & Developer" org="Northstar Studio · Remote" text="I partner with early-stage teams to turn complex products into simple, confident experiences." />
-          <TimelineItem date="2021—2024" title="Front-end Developer" org="Brightside Digital · Chicago, IL" text="Built accessible marketing sites and product interfaces for organizations doing meaningful work." />
-          <TimelineItem date="2019—2021" title="Design Fellow" org="Civic Lab · Chicago, IL" text="Learned to listen closely, prototype quickly, and make room for the people closest to a problem." />
+          <TimelineItem date="Jun—Aug 2026" title="Last Mile Transportation Analyst Intern" org="Nike NALC · Memphis, TN" text="Automated a business forecasting process with an Excel macro, reducing manual effort by 95%. Co-authored a strategic plan on a three-day timeline and documented workflows into SOPs." />
+          <TimelineItem date="Jan—May 2026" title="Software Engineer · Industry Capstone" org="DahVarsityAI / ToyZ Electronics · Remote" text="Led a three-person agile team, built Unity telemetry and UI prefabs, and integrated the Meta Avatar system into client environments." />
         </div>
         <div className="timeline-column education">
           <p className="section-kicker">02 / Education</p>
-          <TimelineItem date="2015—2019" title="BFA, Interaction Design" org="School of the Art Institute of Chicago" text="Focused on interaction design, visual systems, and everyday life." />
-          <p className="section-kicker principles-kicker">03 / Principles</p>
-          <ul className="principles"><li>Stay curious longer.</li><li>Make the complicated legible.</li><li>Leave things better than you found them.</li></ul>
+          <TimelineItem date="Aug 2023—Dec 2026" title="Bachelor of Arts, Computer Science" org="University of Memphis · Memphis, TN" text="Expected December 2026." />
+          <p className="section-kicker principles-kicker">03 / Awards &amp; honors</p>
+          <ul className="principles"><li>Dean's List · 6 semesters</li><li>Honors College · 6 semesters</li><li>Google Cybersecurity Certificate · Linux, SQL, Python automation</li></ul>
         </div>
       </section>
       <section className="skills-table-section shell" aria-labelledby="skills-table-title">
-        <p className="section-kicker">04 / Capability overview</p><h2 id="skills-table-title">Skills at a glance</h2>
+        <p className="section-kicker">04 / Technical skills</p><h2 id="skills-table-title">Tools at a glance</h2>
         <table className="skills-table">
-          <caption>Selected design and development skills by comfort level</caption>
-          <thead><tr><th scope="col">Skill</th><th scope="col">Category</th><th scope="col">Comfort level</th></tr></thead>
-          <tbody>{skills.map((skill) => <tr key={skill[0]}><td>{skill[0]}</td><td>{skill[1]}</td><td>{skill[2]}</td></tr>)}</tbody>
+          <caption>Technical skills and tools listed on my resume</caption>
+          <thead><tr><th scope="col">Category</th><th scope="col">Skills</th></tr></thead>
+          <tbody>{skills.map((skill) => <tr key={skill[0]}><td>{skill[0]}</td><td>{skill[1]}</td></tr>)}</tbody>
         </table>
       </section>
     </main>
