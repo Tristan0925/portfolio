@@ -240,9 +240,9 @@ function Contact() {
 
   return (
     <main>
-      <section className="page-hero shell"><p className="eyebrow">Contact</p><h1>Let's make<br /><em>something clear.</em></h1><p className="page-lede">Share a little about your project, collaboration, or question.</p></section>
+      <section className="page-hero shell"><p className="eyebrow">Contact</p><h1>Give me a<br /><em>message.</em></h1><p className="page-lede">Share a question, a project you're working on, or some advice!</p></section>
       <section className="contact-section shell">
-        <div className="contact-details"><p className="section-kicker">Start a conversation</p><h2>Tell me what you're building.</h2><p>Fields marked with an asterisk are required. Submitting this form saves your inquiry securely for Tristan to review.</p></div>
+        <div className="contact-details"><p className="section-kicker">Start a conversation</p><h2>Let's Talk</h2><p>Fields marked with an asterisk are required. Submitting this form saves your inquiry securely for Tristan to review.</p></div>
         <form className="contact-form" onSubmit={handleSubmit}>
           <div className="form-grid">
             <div className="form-field"><label htmlFor="name">Name <span aria-hidden="true">*</span></label><input id="name" name="name" type="text" autoComplete="name" required /></div>
