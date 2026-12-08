@@ -65,8 +65,8 @@ function Home() {
         <div className="shell split-section">
           <p className="section-kicker">01 / A little about me</p>
           <div className="large-copy reveal">
-            <h2>Software is strongest when engineering meets collaboration.</h2>
-            <p>From game systems and cloud-deployed web applications to telemetry tools and process automation, I like taking on technical challenges and working with people to turn requirements into practical results.</p>
+            <h2>Pride in Team Collaboration</h2>
+            <p>From game systems to process automation, I like taking on technical challenges and working with people to make convoluted puzzles easy to solve</p>
             <Link className="arrow-link" to="/experience">Explore my experience <span aria-hidden="true">→</span></Link>
           </div>
         </div>
@@ -122,7 +122,7 @@ function Projects() {
 
   return (
     <main>
-      <section className="page-hero shell"><p className="eyebrow">Selected projects / 2021—2025</p><h1>A few things<br /><em>I've built.</em></h1><p className="page-lede">A selection of software, game development, and robotics projects from my computer science experience.</p></section>
+      <section className="page-hero shell"><p className="eyebrow">Selected projects / 2021—2025</p><h1>A few things<br /><em>I've built.</em></h1><p className="page-lede">A selection of projects I've built over the years with my experience in software engineering.</p></section>
       <section className="project-list shell">
         <p className="api-feedback" role="status" aria-live="polite">
           {loading ? 'Loading projects…' : error}
@@ -163,7 +163,7 @@ function Experience() {
 
   return (
     <main>
-      <section className="page-hero shell"><p className="eyebrow">The path so far</p><h1>Experience<br /><em>with context.</em></h1><p className="page-lede">The roles, lessons, and people that have shaped how I think about building useful things.</p></section>
+      <section className="page-hero shell"><p className="eyebrow">My Journey so far</p><h1>Experience<br /><em>with context.</em></h1><p className="page-lede">The roles, lessons, and people that have shaped how I think about building useful things.</p></section>
       <section className="timeline-section shell">
         <div className="timeline-column">
           <p className="section-kicker">01 / Experience</p>

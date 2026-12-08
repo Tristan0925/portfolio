@@ -1,31 +1,22 @@
 .image-one::before {
-  content: 'INTERACTIVE\A RPG';
+  content: none;
+}
+
+.image-one {
+  background: url('/Photos/rpg_screenshot.png') center / cover no-repeat;
+}
+
+.image-one::after,
+.image-two::after,
+.image-four::before,
+.image-four::after {
+  content: none;
+}
+
+.image-two {
+  background: url('/Photos/blog-page.jpg') center / cover no-repeat;
 }
 
 .image-four {
-  background: #d9c9ad;
-}
-
-.image-four::before {
-  position: absolute;
-  z-index: 1;
-  top: 33%;
-  left: 13%;
-  content: '501\A ROBOTICS';
-  white-space: pre;
-  font-size: clamp(35px, 5vw, 70px);
-  font-weight: 800;
-  line-height: 0.82;
-  letter-spacing: -0.09em;
-}
-
-.image-four::after {
-  position: absolute;
-  right: 9%;
-  bottom: -22%;
-  width: 55%;
-  height: 55%;
-  border-radius: 50%;
-  background: var(--coral);
-  content: '';
+  background: url('/Photos/robot.jpg') center / cover no-repeat;
 }
